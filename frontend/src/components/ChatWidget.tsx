@@ -4,7 +4,8 @@ import { useState, useRef, useEffect } from "react";
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState(() => {
+type Message = { role: string; content: string };
+  const [messages, setMessages] = useState<Message[]>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('coervora_chat_history');
       if (saved) return JSON.parse(saved);

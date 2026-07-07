@@ -38,7 +38,8 @@ type Message = { role: string; content: string };
     setIsLoading(true);
 
     try {
-      const res = await fetch("http://127.0.0.1:8001/api/v1/chat", {
+      const apiBase = process.env.NEXT_PUBLIC_AI_ENGINE_URL || "http://localhost:8001";
+      const res = await fetch(`${apiBase}/api/v1/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 

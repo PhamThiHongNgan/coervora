@@ -17,7 +17,7 @@ export default function KnowledgePage() {
     if (!urlInput) return;
     setCrawlState('crawling');
     try {
-      const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`;
+      const apiBase = process.env.NEXT_PUBLIC_AI_ENGINE_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`);
       const res = await fetch(`${apiBase}/api/v1/ingest/url`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -47,7 +47,7 @@ export default function KnowledgePage() {
     formData.append('chatbot_id', chatbotId);
 
     try {
-      const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`;
+      const apiBase = process.env.NEXT_PUBLIC_AI_ENGINE_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`);
       const res = await fetch(`${apiBase}/api/v1/ingest/file`, {
         method: "POST",
         body: formData,
@@ -69,7 +69,7 @@ export default function KnowledgePage() {
     if (!textInput) return;
     setTextState('saving');
     try {
-      const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`;
+      const apiBase = process.env.NEXT_PUBLIC_AI_ENGINE_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`);
       const res = await fetch(`${apiBase}/api/v1/ingest/text`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

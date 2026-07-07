@@ -52,7 +52,7 @@ export default function RegisterWizardPage() {
       });
       localStorage.setItem('coervora_bots', JSON.stringify(existingBots));
 
-      const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`;
+      const apiBase = process.env.NEXT_PUBLIC_AI_ENGINE_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`);
       
       if (inputType === 'url' && url) {
         fetch(`${apiBase}/api/v1/ingest/url`, {

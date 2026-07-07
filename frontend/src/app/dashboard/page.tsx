@@ -82,7 +82,7 @@ function ChatDemo() {
     setLoading(true);
 
     try {
-      const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`;
+      const apiBase = process.env.NEXT_PUBLIC_AI_ENGINE_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8001' : `http://${window.location.hostname}:8001`);
       
       const currentBotName = bots.find(b => b.id === selectedBotId)?.name || "doanh nghiệp";
       
